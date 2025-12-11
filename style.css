@@ -1,0 +1,123 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
+
+
+body{
+    display: grid;
+    height: 100vh;
+    justify-content: center; 
+    align-content: center;   
+    margin: 0;
+    padding: 0;
+    background: radial-gradient(circle,rgba(255, 220, 220, 1) 0%, rgba(250, 170, 170, 1) 100%);
+    overflow: hidden;
+}
+
+.container{
+    text-align: center;
+}
+
+h1{
+    margin-top: 30px;
+    margin-bottom: 50px;
+    font-size: 6em;
+    font-family: lato;
+    -webkit-text-stroke: 2px black;
+    -webkit-text-stroke-width: 3px;
+    color: #FFF2EB;
+}
+
+p{
+    margin-top: 30px;
+    margin-bottom: 10px;
+    font-size: 6em;
+    font-family: lato;
+    color: black;
+}
+
+img {
+    cursor: url('img/dead-fish_25x25.png'), auto;
+}
+
+#resetbtn {
+    cursor: pointer;
+}
+
+
+.paw-print {
+    position: absolute;
+    width: 50px; /* Adjust size as needed */
+    height: 50px;
+    background-image: url('img/paw.png');
+    background-size: contain;
+    pointer-events: none; /* Allows clicks to pass through the paw image */
+    animation: pawAnimation 1s forwards; /* The animation lasts 0.5s */
+    transform: translate(-50%, -50%) rotate(0deg); /* Center the image on the cursor position */
+}
+@keyframes pawAnimation {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(2) rotate(30deg); /* Fade out and slightly rotate */
+    }
+}
+
+
+.shake{
+    background: linear-gradient(226deg, #8100fd, #1ac5b6, #005fff);
+    background-size: 600% 600%;
+    /* Ensure the element can have transform applied; inline elements need 'display: inline-block' */
+    /* display: inline-block;  */
+    /* Apply the animation */
+    -webkit-animation: shake 1s ease infinite;
+    -moz-animation: shake 1s ease infinite;
+    animation: extremeShake 0.1s cubic-bezier(.36,.07,.19,.97) infinite, shake 1s ease infinite;
+    /* Add hardware acceleration for performance */
+    transform: translate3d(0, 0, 0); 
+    backface-visibility: hidden;
+    perspective: 1000px;
+}
+@keyframes extremeShake {
+  /* Utilize a high number of keyframes for a chaotic effect */
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  10% { transform: translate3d(-5px, -5px, 0) rotate(-1deg); }
+  20% { transform: translate3d(5px, 5px, 0) rotate(1deg); }
+  30% { transform: translate3d(-8px, -5px, 0) rotate(-1deg); }
+  40% { transform: translate3d(8px, 5px, 0) rotate(1deg); }
+  50% { transform: translate3d(-10px, -5px, 0) rotate(-1deg); }
+  60% { transform: translate3d(10px, 5px, 0) rotate(1deg); }
+  70% { transform: translate3d(-8px, -5px, 0) rotate(-1deg); }
+  80% { transform: translate3d(5px, 5px, 0) rotate(1deg); }
+  90% { transform: translate3d(-5px, -5px, 0) rotate(-1deg); }
+}
+@-webkit-keyframes shake {
+    0%{background-position:0% 92%}
+    50%{background-position:100% 9%}
+    100%{background-position:0% 92%}
+}
+@-moz-keyframes shake {
+    0%{background-position:0% 92%}
+    50%{background-position:100% 9%}
+    100%{background-position:0% 92%}
+}
+@keyframes shake {
+    0%{background-position:0% 92%}
+    50%{background-position:100% 9%}
+    100%{background-position:0% 92%}
+}
+
+
+.rotate{
+    animation: rotation 5s infinite linear;
+}
+@keyframes rotation {
+  from {
+    transform: rotate(0deg); /* Start at 0 degrees */
+  }
+  to {
+    transform: rotate(360deg); /* End at 360 degrees (a full turn) */
+  }
+}
